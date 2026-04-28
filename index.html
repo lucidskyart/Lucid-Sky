@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lucid Sky | Yıldız Haritası</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --gold-bright: #FFD700;
+            --text-light: #e0e0e0;
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { background-color: transparent; color: var(--text-light); font-family: 'Montserrat', sans-serif; line-height: 1.6; overflow-x: hidden; }
+
+        
+        .stars-bg { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: -2; background: #020202; }
+        .stars-bg::before, .stars-bg::after { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background-image: radial-gradient(2.5px 2.5px at 20px 30px, #ffffff, rgba(0,0,0,0)), radial-gradient(3px 3px at 90px 180px, var(--gold-bright), rgba(0,0,0,0)), radial-gradient(2px 2px at 250px 60px, #ffffff, rgba(0,0,0,0)), radial-gradient(3px 3px at 320px 120px, var(--gold), rgba(0,0,0,0)); background-repeat: repeat; background-size: 400px 400px; animation: twinkle 4s infinite alternate ease-in-out; }
+        @keyframes twinkle { 0% { opacity: 0.3; transform: scale(0.95); } 100% { opacity: 1; transform: scale(1.1); } }
+
+        h1, h2, h3, .logo { font-family: 'Cinzel', serif; color: var(--gold); font-weight: 400; }
+
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s cubic-bezier(0.5, 0, 0, 1), transform 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .fade-in.görünür {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        
+        nav { display: flex; justify-content: space-between; align-items: center; padding: 1.5rem 5%; border-bottom: 1px solid rgba(212, 175, 55, 0.3); position: sticky; top: 0; background-color: rgba(0, 0, 0, 0.7); backdrop-filter: blur(10px); z-index: 100; transition: all 0.3s; }
+        .logo { font-size: 2rem; letter-spacing: 2px; text-shadow: 0 0 15px rgba(212, 175, 55, 0.5); }
+        .nav-links { list-style: none; display: flex; gap: 2rem; align-items: center; }
+        .nav-links li a { color: var(--text-light); text-decoration: none; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; font-weight: bold; transition: 0.3s; }
+        .nav-links li a:hover { color: var(--gold-bright); text-shadow: 0 0 10px var(--gold); }
+        .nav-btn { background-color: transparent; color: var(--gold); border: 1px solid var(--gold); padding: 0.5rem 1.2rem; text-decoration: none; font-family: 'Cinzel', serif; font-weight: bold; text-transform: uppercase; transition: all 0.3s; margin-left: 1rem; }
+        .nav-btn:hover { background-color: var(--gold); color: #000; box-shadow: 0 0 15px rgba(212, 175, 55, 0.5); transform: scale(1.05); }
+
+       
+        .art-frame {
+            background-color: #0d0d0d;
+            padding: 20px; 
+            border: 8px solid var(--gold); 
+            border-radius: 4px;
+            box-shadow: 
+                inset 0 0 15px rgba(0,0,0,0.9), 
+                0 15px 40px rgba(0,0,0,0.8),    
+                0 0 20px rgba(212, 175, 55, 0.3); 
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+        .art-frame img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border: 1px solid #333; 
+            box-shadow: 0 0 10px rgba(0,0,0,0.5);
+        }
+
+        
+        .hero { display: flex; align-items: center; justify-content: center; padding: 6rem 5%; gap: 4rem; flex-wrap: wrap; min-height: 90vh; }
+        .hero-text { flex: 1; min-width: 300px; max-width: 600px; }
+        .hero-text h1 { font-size: 3.5rem; margin-bottom: 1.5rem; line-height: 1.1; text-shadow: 0 0 20px rgba(212, 175, 55, 0.4); }
+        .hero-text p { font-size: 1.2rem; margin-bottom: 2rem; color: #ccc; text-shadow: 0 0 5px rgba(0,0,0,0.8); }
+        .hero-image { flex: 1; min-width: 300px; max-width: 450px; }
+        
+        .section-block { padding: 6rem 5%; text-align: center; border-top: 1px solid rgba(212, 175, 55, 0.1); }
+        .bg-darker { background-color: rgba(0, 0, 0, 0.5); backdrop-filter: blur(2px); }
+        .bg-lighter { background-color: rgba(0, 0, 0, 0.2); backdrop-filter: blur(1px); }
+        .section-block h2 { font-size: 2.8rem; margin-bottom: 1.5rem; text-shadow: 0 0 15px rgba(212, 175, 55, 0.4); }
+        .section-block > p { color: #ccc; margin-bottom: 3rem; font-size: 1.1rem; }
+
+        .btn { background-color: var(--gold); color: #000; border: none; padding: 1rem 2.5rem; font-family: 'Cinzel', serif; font-weight: bold; cursor: pointer; text-decoration: none; text-transform: uppercase; transition: 0.3s; display: inline-block; }
+        .btn:hover { background-color: var(--gold-bright); box-shadow: 0 0 25px rgba(255, 215, 0, 0.6); transform: translateY(-3px); }
+
+        
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 3rem; padding-top: 1rem; }
+        .gallery-item { position: relative; cursor: pointer; }
+        .gallery-item .art-frame:hover { transform: scale(1.03) translateY(-5px); box-shadow: 0 20px 40px rgba(0,0,0,0.9), 0 0 30px rgba(212, 175, 55, 0.5); border-color: var(--gold-bright); }
+        .gallery-item .overlay-text { position: absolute; bottom: 25px; left: 25px; right: 25px; background: rgba(0,0,0,0.8); padding: 15px; font-family: 'Cinzel', serif; color: var(--gold); opacity: 0; transition: 0.3s; font-size: 1.1rem; border-top: 1px solid var(--gold); backdrop-filter: blur(3px); }
+        .gallery-item:hover .overlay-text { opacity: 1; }
+
+        
+        .card { border: 1px solid rgba(212, 175, 55, 0.4); padding: 3rem 2rem; width: 280px; background: rgba(0, 0, 0, 0.5); backdrop-filter: blur(4px); border-radius: 8px; transition: 0.4s; }
+        .card:hover { transform: translateY(-10px); box-shadow: 0 15px 30px rgba(212, 175, 55, 0.2); border-color: var(--gold-bright); }
+        .form-container { max-width: 500px; margin: 0 auto; background: rgba(0, 0, 0, 0.6); padding: 2.5rem; border: 1px solid rgba(212, 175, 55, 0.5); text-align: left; border-radius: 8px; transition: 0.4s; }
+        .form-container:hover { border-color: var(--gold-bright); box-shadow: 0 0 20px rgba(212, 175, 55, 0.2); }
+        .form-container label { display: block; color: var(--gold-bright); font-size: 0.9rem; margin-bottom: 0.5rem; }
+        input, textarea { width: 100%; padding: 1rem; margin-bottom: 1.5rem; background: rgba(10, 10, 10, 0.7); border: 1px solid rgba(212, 175, 55, 0.4); color: #fff; outline: none; font-family: 'Montserrat', sans-serif; transition: 0.3s; }
+        input:focus, textarea:focus { border-color: var(--gold-bright); box-shadow: 0 0 15px rgba(255, 215, 0, 0.3); background: rgba(0,0,0,0.9); }
+        
+        footer { padding: 3rem; text-align: center; border-top: 1px solid rgba(212, 175, 55, 0.3); background-color: rgba(0, 0, 0, 0.8); font-size: 0.8rem; color: #888; }
+
+        
+        .lightbox {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            background: rgba(0, 0, 0, 0.95); backdrop-filter: blur(10px);
+            display: none; align-items: center; justify-content: center;
+            z-index: 9999; opacity: 0; transition: opacity 0.4s ease;
+        }
+        .lightbox.show { opacity: 1; display: flex; }
+        .lightbox-content { position: relative; max-width: 90%; max-height: 90vh; }
+        .lightbox-content img { max-width: 100%; max-height: 85vh; border: 2px solid var(--gold); box-shadow: 0 0 40px rgba(212, 175, 55, 0.3); border-radius: 4px; }
+        
+        .lb-btn {
+            position: absolute; top: 50%; transform: translateY(-50%);
+            background: transparent; color: var(--gold); border: none;
+            font-size: 3rem; cursor: pointer; transition: 0.3s; padding: 20px;
+            font-family: 'Montserrat', sans-serif; text-shadow: 0 0 10px rgba(0,0,0,0.8);
+        }
+        .lb-btn:hover { color: #fff; transform: translateY(-50%) scale(1.2); }
+        .lb-prev { left: -80px; }
+        .lb-next { right: -80px; }
+        .lb-close { position: absolute; top: -40px; right: -40px; font-size: 2.5rem; transform: none; }
+        .lb-close:hover { transform: scale(1.2) rotate(90deg); }
+
+        @media (max-width: 768px) {
+            .lb-prev { left: 10px; text-shadow: 0 0 10px #000; }
+            .lb-next { right: 10px; text-shadow: 0 0 10px #000; }
+            .lb-close { top: -40px; right: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="stars-bg"></div>
+
+    <nav>
+        <div class="logo">LUCID SKY</div>
+        <ul class="nav-links">
+            <li><a href="#giris">Giriş</a></li>
+            <li><a href="#galeri">Galeri</a></li>
+            <li><a href="#hikayemiz">Hikayemiz</a></li>
+            <li><a href="#nasil-calisir">Nasıl Çalışır?</a></li>
+            <li><a href="#iletisim">İletişim</a></li>
+            <li><a href="tasarla.html" class="nav-btn">Şimdi Tasarla</a></li>
+        </ul>
+    </nav>
+
+    <section id="giris" class="hero fade-in">
+        <div class="hero-image">
+            <div class="art-frame">
+                <img src="girisfoto.jpeg" alt="Lucid Sky Yıldız Haritası">
+            </div>
+        </div>
+        <div class="hero-text">
+            <h1>O GÜN YILDIZLAR SİZİN İÇİN BÖYLE DİZİLMİŞTİ.</h1>
+            <p>Hayatınızın en anlamlı gecesini astronomik verilere dayalı kusursuz bir dijital sanat eserine dönüştürüyoruz. Anılarınızı yıldızlarla ölümsüzleştirin.</p>
+            <a href="tasarla.html" class="btn">Tasarla</a>
+        </div>
+    </section>
+
+    <section id="galeri" class="section-block bg-darker fade-in">
+        <h2>Örnek Çalışmalarımız</h2>
+        <p>Görsellere tıklayarak detaylı inceleyebilirsiniz...</p>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <div class="art-frame"><img src="ornek1.jpeg" alt="Örnek 1" class="g-img"></div>
+                <div class="overlay-text">İstanbul / 2024</div>
+            </div>
+            <div class="gallery-item">
+                <div class="art-frame"><img src="ornek2.jpeg" alt="Örnek 2" class="g-img"></div>
+                <div class="overlay-text">Paris / 2022</div>
+            </div>
+            <div class="gallery-item">
+                <div class="art-frame"><img src="ornek3.jpeg" alt="Örnek 3" class="g-img"></div>
+                <div class="overlay-text">New York / 2023</div>
+            </div>
+            <div class="gallery-item">
+                <div class="art-frame"><img src="ornek4.jpeg" alt="Örnek 4" class="g-img"></div>
+                <div class="overlay-text">Antalya / 2021</div>
+            </div>
+            <div class="gallery-item">
+                <div class="art-frame"><img src="ornek5.jpeg" alt="Örnek 5" class="g-img"></div>
+                <div class="overlay-text">Londra / 2024</div>
+            </div>
+            <div class="gallery-item">
+                <div class="art-frame"><img src="ornek6.jpeg" alt="Örnek 6" class="g-img"></div>
+                <div class="overlay-text">İzmir / 2020</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="hikayemiz" class="section-block bg-lighter fade-in">
+        <h2>Hikayemiz</h2>
+        <p style="max-width: 900px; margin: 0 auto; font-size: 1.15rem; line-height: 1.8; color: #ddd; font-style: italic;">
+            "Dünya üzerinde her saniye milyonlarca olay yaşanıyor. Ancak bazı saniyeler vardır ki, evrenin geri kalanı sizin için durur. Bir bebeğin ilk nefesi, bir barınak kafesinin kapısının açılıp o sadık dostun yeni ailesine kavuştuğu an, bir başarının kutlandığı o gece... Biz o anlarda kafamızı kaldırıp yukarı bakmasak da, gökyüzü oradaydı. Yıldızlar, o eşsiz anın sessiz şahitleri olarak belli bir düzende dizilmişlerdi. Sadece bir haritadan öte aidiyetin, başlangıçların ve sarsılmaz bağların dijital bir kristali olan bu proje; bir bebeğin dünyaya ilk 'merhaba'sındaki, sahiplenilen bir dostun sadakatindeki veya kendi doğum gününüzdeki o eşsiz gökyüzünü mühürlüyor."
+        </p>
+    </section>
+
+    <section id="nasil-calisir" class="section-block bg-darker fade-in">
+        <h2>Süreç Nasıl İlerliyor?</h2>
+        <div style="display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; margin-top: 2rem;">
+            <div class="card">
+                <h3 style="margin-bottom: 1rem; color: var(--gold);">1. Detaylar</h3>
+                <p style="font-size: 0.95rem; color: #ddd;">Önemli olan tarih ve konumu formu doldurarak bize bildirin.</p>
+            </div>
+            <div class="card">
+                <h3 style="margin-bottom: 1rem; color: var(--gold);">2. Analiz</h3>
+                <p style="font-size: 0.95rem; color: #ddd;">O anın gerçek yıldız dizilimi astronomik verilerle çıkarılır.</p>
+            </div>
+            <div class="card">
+                <h3 style="margin-bottom: 1rem; color: var(--gold);">3. Teslimat</h3>
+                <p style="font-size: 0.95rem; color: #ddd;">Yüksek çözünürlüklü dijital dosyanız anında mailinize iletilir.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="iletisim" class="section-block bg-lighter fade-in">
+        <h2>Bize Ulaşın</h2>
+        <p>Siparişlerinizle veya tasarımlarınızla ilgili bir sorunuz mu var?</p>
+        <div class="form-container">
+            <label>ADINIZ</label>
+            <input type="text">
+            <label>E-POSTA ADRESİNİZ</label>
+            <input type="email">
+            <label>MESAJINIZ</label>
+            <textarea rows="4"></textarea>
+            <button class="btn" style="width: 100%; text-align: center;">Gönder</button>
+        </div>
+    </section>
+
+    <footer>
+        &copy; 2026 Lucid Sky. Tüm Hakları Saklıdır.
+    </footer>
+
+    <div id="lightbox" class="lightbox">
+        <div class="lightbox-content">
+            <button class="lb-btn lb-close" onclick="closeLightbox()">×</button>
+            <button class="lb-btn lb-prev" onclick="changeImage(-1)">❮</button>
+            <img id="lightbox-img" src="" alt="Büyük Görsel">
+            <button class="lb-btn lb-next" onclick="changeImage(1)">❯</button>
+        </div>
+    </div>
+
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('görünür');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-in').forEach((el) => {
+            observer.observe(el);
+        });
+
+        const images = Array.from(document.querySelectorAll('.g-img'));
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        let currentIndex = 0;
+
+        images.forEach((img, index) => {
+            img.parentElement.parentElement.addEventListener('click', () => {
+                currentIndex = index;
+                lightboxImg.src = images[currentIndex].src;
+                lightbox.style.display = 'flex';
+                setTimeout(() => lightbox.classList.add('show'), 10);
+            });
+        });
+
+        function closeLightbox() {
+            lightbox.classList.remove('show');
+            setTimeout(() => lightbox.style.display = 'none', 400);
+        }
+
+        function changeImage(direction) {
+            lightboxImg.style.opacity = 0;
+            setTimeout(() => {
+                currentIndex += direction;
+                if (currentIndex < 0) currentIndex = images.length - 1;
+                if (currentIndex >= images.length) currentIndex = 0;
+                
+                lightboxImg.src = images[currentIndex].src;
+                lightboxImg.style.opacity = 1;
+            }, 200);
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (lightbox.classList.contains('show')) {
+                if (e.key === 'Escape') closeLightbox();
+                if (e.key === 'ArrowLeft') changeImage(-1);
+                if (e.key === 'ArrowRight') changeImage(1);
+            }
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Siparişi Tamamla | Lucid Sky</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        :root { --gold: #D4AF37; --gold-bright: #FFD700; --text-light: #e0e0e0; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background-color: transparent; color: var(--text-light); font-family: 'Montserrat', sans-serif; line-height: 1.6; overflow-x: hidden; min-height: 100vh; display: flex; flex-direction: column;}
+        
+        .stars-bg { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: -1; background: #020202; }
+        .stars-bg::before, .stars-bg::after { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background-image: radial-gradient(2.5px 2.5px at 20px 30px, #ffffff, rgba(0,0,0,0)), radial-gradient(3px 3px at 90px 180px, var(--gold-bright), rgba(0,0,0,0)), radial-gradient(2px 2px at 250px 60px, #ffffff, rgba(0,0,0,0)), radial-gradient(3px 3px at 320px 120px, var(--gold), rgba(0,0,0,0)); background-repeat: repeat; background-size: 400px 400px; animation: twinkle 4s infinite alternate ease-in-out; }
+        @keyframes twinkle { 0% { opacity: 0.3; transform: scale(0.95); } 100% { opacity: 1; transform: scale(1.1); } }
+
+        h1, h2, h3, .logo { font-family: 'Cinzel', serif; color: var(--gold); font-weight: 400; }
+
+        nav { display: flex; justify-content: space-between; align-items: center; padding: 1.5rem 5%; border-bottom: 1px solid rgba(212, 175, 55, 0.3); background-color: rgba(0, 0, 0, 0.7); backdrop-filter: blur(10px); z-index: 1000; }
+        .logo { font-size: 2rem; letter-spacing: 2px; text-decoration: none; color: var(--gold); text-shadow: 0 0 15px rgba(212, 175, 55, 0.5); }
+        .nav-links { list-style: none; display: flex; gap: 2rem; align-items: center; }
+        .nav-links li a { color: var(--text-light); text-decoration: none; font-size: 0.9rem; text-transform: uppercase; font-weight: bold; transition: 0.3s; }
+        .nav-links li a:hover { color: var(--gold-bright); }
+
+        /* Sipariş Sayfası Düzeni */
+        .checkout-container { max-width: 800px; margin: 4rem auto; padding: 0 5%; flex: 1; }
+        .checkout-header { text-align: center; margin-bottom: 3rem; }
+        .checkout-header h1 { font-size: 2.5rem; text-shadow: 0 0 15px rgba(212, 175, 55, 0.5); margin-bottom: 0.5rem; }
+        .checkout-header p { color: #ccc; }
+
+        .checkout-box { background: rgba(0, 0, 0, 0.6); padding: 3rem; border: 1px solid rgba(212, 175, 55, 0.5); border-radius: 8px; box-shadow: 0 0 30px rgba(0,0,0,0.8); backdrop-filter: blur(5px); }
+        
+        /* Bölüm Başlıkları */
+        .section-title { font-family: 'Cinzel', serif; color: var(--gold); font-size: 1.3rem; margin-bottom: 1.5rem; border-bottom: 1px solid rgba(212, 175, 55, 0.3); padding-bottom: 0.5rem; }
+
+        .form-group { margin-bottom: 1.5rem; }
+        label { display: block; color: var(--gold-bright); font-size: 0.9rem; margin-bottom: 0.5rem; letter-spacing: 1px; }
+        input { width: 100%; padding: 1rem; background: rgba(10, 10, 10, 0.7); border: 1px solid rgba(212, 175, 55, 0.4); color: #fff; outline: none; font-family: 'Montserrat', sans-serif; transition: 0.3s; border-radius: 4px; }
+        input:focus { border-color: var(--gold-bright); box-shadow: 0 0 15px rgba(255, 215, 0, 0.3); }
+
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+
+        .btn { background-color: var(--gold); color: #000; border: none; padding: 1.2rem; width: 100%; font-family: 'Cinzel', serif; font-weight: bold; cursor: pointer; text-transform: uppercase; transition: 0.3s; margin-top: 2rem; font-size: 1.2rem; border-radius: 4px; }
+        .btn:hover { background-color: var(--gold-bright); box-shadow: 0 0 25px rgba(255, 215, 0, 0.6); transform: translateY(-2px); }
+
+        footer { padding: 2rem; text-align: center; border-top: 1px solid rgba(212, 175, 55, 0.3); background-color: rgba(0, 0, 0, 0.7); font-size: 0.8rem; color: #888; margin-top: auto; }
+    </style>
+</head>
+<body>
+
+    <div class="stars-bg"></div>
+
+    <nav>
+        <a href="index.html" class="logo">LUCID SKY</a>
+        <ul class="nav-links">
+            <li><a href="index.html">Ana Sayfaya Dön</a></li>
+            <li><a href="index.html#galeri">Galeri</a></li>
+        </ul>
+    </nav>
+
+    <div class="checkout-container">
+        <div class="checkout-header">
+            <h1>Siparişini Oluştur</h1>
+            <p>Yıldız haritanızın kusursuz olması için detayları girin ve ödeme adımına geçin.</p>
+        </div>
+
+        <div class="checkout-box">
+            
+            <div class="section-title">1. Tasarım Detayları</div>
+            
+            <div class="form-group">
+                <label>BAŞLIK / İSİMLER</label>
+                <input type="text" placeholder="Örn: Can & Melis">
+            </div>
+            <div class="form-group">
+                <label>ALT MESAJ</label>
+                <input type="text" placeholder="Örn: O gün yıldızlar sizin için böyle dizilmişti">
+            </div>
+            
+            <div class="grid-2">
+                <div class="form-group">
+                    <label>TARİH</label>
+                    <input type="date">
+                </div>
+                <div class="form-group">
+                    <label>SAAT (Opsiyonel)</label>
+                    <input type="time">
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label>TAM KONUM</label>
+                <input type="text" placeholder="Örn: Kadıköy, İstanbul, Türkiye">
+            </div>
+
+            <div style="height: 2rem;"></div>
+
+            <div class="section-title">2. Teslimat & İletişim Bilgileri</div>
+            <p style="font-size: 0.85rem; color: #aaa; margin-bottom: 1.5rem;">Dijital ürününüz bu e-posta adresine yüksek çözünürlüklü olarak iletilecektir.</p>
+
+            <div class="form-group">
+                <label>AD SOYAD</label>
+                <input type="text" placeholder="Adınız Soyadınız">
+            </div>
+            
+            <div class="grid-2">
+                <div class="form-group">
+                    <label>E-POSTA ADRESİ</label>
+                    <input type="email" placeholder="ornek@mail.com">
+                </div>
+                <div class="form-group">
+                    <label>TELEFON NUMARASI</label>
+                    <input type="tel" placeholder="05XX XXX XX XX">
+                </div>
+            </div>
+
+            <button class="btn" onclick="alert('Ödeme sayfasına aktarılıyorsunuz...')">Güvenli Ödemeye Geç</button>
+            <p style="text-align: center; color: #888; font-size: 0.8rem; margin-top: 1rem;">256-bit SSL sertifikası ile korunmaktadır.</p>
+            
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2026 Lucid Sky. Tüm Hakları Saklıdır.
+    </footer>
+
+</body>
+</html>
